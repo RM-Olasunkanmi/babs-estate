@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BABS Estate masterplan</title>
-<meta name="claude:search" content="Interactive web map of a gated residential estate masterplan with a 2D plan and a 3D model. Click any plot, road, street light or building to read its attributes, search and filter plots by size, switch between satellite, plan and dark basemaps, and browse aerial renders. Works like a GIS viewer or a property sales map.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M20 3 36 12v16L20 37 4 28V12Z%27 fill=%27%2314233c%27/%3E%3Cpath d=%27M13 25V17l7-4 7 4v8%27 fill=%27none%27 stroke=%27%23c8a24a%27 stroke-width=%273%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#082a66">
+<title>BABS Estate</title>
+<meta name="claude:search" content="Interactive map of a gated residential estate with a 2D plan and a 3D model. Find any plot, see its size and frontage, get turn-by-turn directions from the main gate, and enquire on WhatsApp. Includes aerial renders and estate features, like a property sales map.">
+<meta name="description" content="BABS Estate, Odogbawojo, Eredo, Epe, Lagos: interactive masterplan with 197 plots, 2D plan and 3D model.">
+<link rel="icon" href="img/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,118 +15,151 @@
 <link href="style.css" rel="stylesheet">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21Z"/><path d="m7 13 2 2m1-5 2 2m1-5 2 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+
 <div id="app">
-  <aside id="panel" aria-label="Estate panel">
-    <button id="grab" aria-label="Expand or collapse the panel"><span></span></button>
-    <header id="brand">
-      <div class="mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40"><path d="M20 3 36 12v16L20 37 4 28V12Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M13 25V17l7-4 7 4v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
-      </div>
-      <div>
-        <h1>BABS Estate</h1>
-        <p id="loc">Odogbawojo, Eredo LCDA, Epe, Lagos State</p>
-      </div>
-    </header>
-
-    <section id="figs" aria-label="Key figures">
-      <div><b id="f-plots">197</b><span>plots</span></div>
-      <div><b id="f-area">22.006</b><span>acres</span></div>
-      <div><b id="f-sale">81%</b><span>saleable land</span></div>
-      <div><b id="f-tj">0</b><span>four-way junctions</span></div>
-    </section>
-
-    <nav id="tabs" role="tablist">
-      <button role="tab" data-tab="explore" aria-selected="true">Explore</button>
-      <button role="tab" data-tab="plots">Plots</button>
-      <button role="tab" data-tab="gallery">Gallery</button>
-      <button role="tab" data-tab="about">About</button>
-    </nav>
-
-    <div id="tab-explore" class="tab" role="tabpanel">
-      <h2>Plot types</h2>
-      <div id="legend" class="legend"></div>
-      <h2>Layers</h2>
-      <div id="layers" class="toggles"></div>
-      <h2>Go to</h2>
-      <div id="presets" class="chips"></div>
-    </div>
-
-    <div id="tab-plots" class="tab" role="tabpanel" hidden>
-      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input id="q" type="search" placeholder="Search plot number or road, e.g. P120" autocomplete="off"></label>
-      <div id="pfilter" class="chips"></div>
-      <div id="mix" class="mix"></div>
-      <div class="listhead"><span id="pcount"></span><button id="copycsv" class="ghost">Copy schedule (CSV)</button></div>
-      <ul id="plist" class="plist"></ul>
-    </div>
-
-    <div id="tab-gallery" class="tab" role="tabpanel" hidden>
-      <p class="muted">3D views exported from the Revit site model. Tap a picture to open it full size.</p>
-      <div id="gal" class="gal"></div>
-    </div>
-
-    <div id="tab-about" class="tab" role="tabpanel" hidden>
-      <dl id="about" class="kv"></dl>
-      <div class="note" id="posnote"></div>
-      <p class="muted small">Masterplan designed in Civil 3D (native parcels, corridors and labels) and modelled in Revit. Plot geometry, areas and attributes on this map come from the same CAD data.</p>
-    </div>
-
-    <footer id="by">Spatial Crest Limited · Estate planning and civil design</footer>
-  </aside>
-
   <main id="mapwrap">
     <div id="map" role="region" aria-label="Estate map"></div>
 
-    <div id="topbar">
-      <div class="seg" role="group" aria-label="View mode">
-        <button id="v2d" aria-pressed="true">2D plan</button>
-        <button id="v3d" aria-pressed="false">3D model</button>
+    <!-- top: brand + search -->
+    <div id="top">
+      <div id="searchbar">
+        <img src="img/mark.png" alt="" class="sbmark">
+        <input id="find" type="search" placeholder="Find a plot, e.g. P120" autocomplete="off" aria-label="Find a plot">
+        <svg class="ic"><use href="#i-search"/></svg>
       </div>
-      <div class="bm">
-        <button id="bmbtn" aria-haspopup="true" aria-expanded="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
-          <span id="bmname">Satellite</span>
-        </button>
-        <div id="bmmenu" class="menu" hidden></div>
-      </div>
-      <button id="measure" class="iconbtn" aria-pressed="false" title="Measure distance and area">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21Z"/><path d="m7 13 2 2m1-5 2 2m1-5 2 2"/></svg>
-        <span>Measure</span>
-      </button>
+      <ul id="results" class="results" hidden></ul>
     </div>
 
-    <div id="mbox" class="card mbox" hidden>
-      <div><b id="mdist">0 m</b><span id="marea"></span></div>
-      <p class="muted small">Tap points on the map. Double-tap the last point to finish.</p>
-      <button id="mclear" class="ghost">Clear</button>
+    <!-- right control stack -->
+    <div id="ctrls">
+      <button id="b3d" class="fab" aria-pressed="false" title="Switch to 3D"><span id="b3dt">3D</span></button>
+      <button id="blayers" class="fab" title="Map style and layers" aria-label="Map style and layers"><svg class="ic"><use href="#i-layers"/></svg></button>
+      <button id="bfit" class="fab" title="Show whole estate" aria-label="Show whole estate"><svg class="ic"><use href="#i-fit"/></svg></button>
+      <button id="bmeasure" class="fab" aria-pressed="false" title="Measure" aria-label="Measure distance and area"><svg class="ic"><use href="#i-ruler"/></svg></button>
     </div>
 
-    <article id="info" class="card info" hidden aria-live="polite">
-      <button id="iclose" class="x" aria-label="Close">×</button>
-      <div id="ihead"></div>
-      <dl id="ibody" class="kv"></dl>
-      <div id="iacts" class="acts"></div>
+    <div id="mbox" class="chipcard" hidden>
+      <div><b id="mdist">Tap the map to measure</b><span id="marea"></span></div>
+      <button id="mclear" class="tbtn">Done</button>
+    </div>
+
+    <!-- plot / feature card -->
+    <article id="card" class="card" hidden aria-live="polite">
+      <div class="grip" aria-hidden="true"></div>
+      <button id="cclose" class="xbtn" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+      <div id="chead"></div>
+      <div id="cacts" class="cacts"></div>
+      <div id="cdir" class="cdir" hidden></div>
+      <dl id="cbody" class="kv"></dl>
     </article>
-
-    <div id="hint" class="hint">Tap a plot, road, light or building for its details</div>
 
     <div id="load" class="load">
       <div class="lbox">
-        <div class="mark big" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 36 12v16L20 37 4 28V12Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M13 25V17l7-4 7 4v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
+        <img src="img/logo_dark.png" alt="Spatial Crest" class="llogo">
         <b>BABS Estate</b>
         <div class="bar"><i id="lbar"></i></div>
-        <span id="ltxt">Loading map…</span>
+        <span id="ltxt">Loading the estate…</span>
       </div>
     </div>
   </main>
+
+  <!-- sheet (mobile) / side panel (desktop) -->
+  <aside id="sheet" data-state="peek" aria-label="Estate panel">
+    <div id="handle" role="button" tabindex="0" aria-label="Drag to resize the panel"><span></span></div>
+    <header id="brand">
+      <div>
+        <h1>BABS Estate</h1>
+        <p>Odogbawojo · Eredo · Epe, Lagos</p>
+      </div>
+      <div id="figs">
+        <div><b id="f-plots">197</b><span>plots</span></div>
+        <div><b id="f-acres">22</b><span>acres</span></div>
+      </div>
+    </header>
+
+    <div class="tabs-wrap">
+      <section id="t-explore" class="tab">
+        <h2>Plot sizes</h2>
+        <p class="hint">Tap a size to show or hide it on the map.</p>
+        <div id="legend" class="legend"></div>
+        <h2>Places in the estate</h2>
+        <div id="places" class="places"></div>
+        <h2>Map style</h2>
+        <div id="bases" class="bases"></div>
+        <h2>Show on map</h2>
+        <div id="layers" class="toggles"></div>
+      </section>
+
+      <section id="t-plots" class="tab" hidden>
+        <div id="pfilter" class="chips"></div>
+        <div id="mix" class="mix"></div>
+        <div class="listhead"><span id="pcount"></span></div>
+        <ul id="plist" class="plist"></ul>
+      </section>
+
+      <section id="t-gallery" class="tab" hidden>
+        <div id="gal" class="gal"></div>
+      </section>
+
+      <section id="t-estate" class="tab" hidden>
+        <figure class="hero"><img id="heroimg" alt="Aerial view of BABS Estate"></figure>
+        <p class="lead">A gated residential estate of 197 plots on 22 acres at Odogbawojo, Eredo, Epe, with one controlled entrance, tree-lined avenues and a sports zone.</p>
+        <div id="kfigs" class="kfigs"></div>
+        <h2>What the estate offers</h2>
+        <ul id="feats" class="feats"></ul>
+        <h2>Location</h2>
+        <div class="loc">
+          <p><b>Odogbawojo Village, Eredo LCDA, Epe, Lagos State</b><br>Entrance on the road along the north boundary.</p>
+          <a id="gmaps" class="pbtn" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Get directions in Google Maps</a>
+        </div>
+        <h2>Enquiries</h2>
+        <div class="contact">
+          <img src="img/logo.png" alt="Spatial Crest" class="clogo">
+          <a class="crow" href="https://wa.me/2348104891099" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg><span><b>WhatsApp</b>+234 810 489 1099</span></a>
+          <a class="crow" href="tel:+2348121088635"><svg class="ic"><use href="#i-phone"/></svg><span><b>Call</b>+234 812 108 8635</span></a>
+          <a class="crow" href="mailto:info@spatialcrestco.com"><svg class="ic"><use href="#i-mail"/></svg><span><b>Email</b>info@spatialcrestco.com</span></a>
+          <a class="crow" href="https://www.spatialcrestco.com" target="_blank" rel="noopener"><svg class="ic"><use href="#i-web"/></svg><span><b>Website</b>www.spatialcrestco.com</span></a>
+        </div>
+        <p class="fine">Estate by BABS Property &amp; Consult Ltd. Masterplan, 3D model and map by Spatial Crest Limited.</p>
+      </section>
+    </div>
+  </aside>
+
+  <nav id="nav" role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="explore" aria-selected="true"><svg class="ic"><use href="#i-map"/></svg><span>Explore</span></button>
+    <button role="tab" data-tab="plots" aria-selected="false"><svg class="ic"><use href="#i-grid"/></svg><span>Plots</span></button>
+    <button role="tab" data-tab="gallery" aria-selected="false"><svg class="ic"><use href="#i-img"/></svg><span>Gallery</span></button>
+    <button role="tab" data-tab="estate" aria-selected="false"><svg class="ic"><use href="#i-home"/></svg><span>Estate</span></button>
+  </nav>
 </div>
 
 <div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="Picture viewer">
   <div class="lbtop"><span id="lbt"></span>
-    <div><button id="lbzoom" class="ghost light">Actual size</button><button id="lbprev" class="ghost light" aria-label="Previous">‹</button><button id="lbnext" class="ghost light" aria-label="Next">›</button><button id="lbx" class="ghost light" aria-label="Close">×</button></div>
+    <div><button id="lbzoom" class="tbtn light">Zoom</button><button id="lbprev" class="tbtn light" aria-label="Previous">‹</button><button id="lbnext" class="tbtn light" aria-label="Next">›</button><button id="lbx" class="tbtn light" aria-label="Close">✕</button></div>
   </div>
   <div id="lbs" class="lbs"><img id="lbi" alt=""></div>
 </div>
+<div id="toast" class="toast" hidden></div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="app.js"></script>
