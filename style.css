@@ -155,6 +155,9 @@ h2{margin:24px 0 10px;font-size:15px;font-weight:800}
 .crow b{display:block;font-size:13px;color:var(--mut);font-weight:600}
 .crow span{font-weight:700;font-size:15px;overflow-wrap:anywhere}
 .fine{font-size:12px;color:var(--mut);margin:18px 0 4px}
+.dev{background:var(--bg2);border-radius:14px;padding:14px 16px}
+.dev b{display:block;font-size:16px}
+.dev span{font-size:13px;color:var(--mut)}
 
 /* ---------- card ---------- */
 .card{position:absolute;left:0;right:0;bottom:calc(var(--nav) + var(--safe-b));z-index:7;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(8,22,50,.25);padding:8px 18px 16px;max-height:50%;overflow:auto;overscroll-behavior:contain;animation:up .25s ease}
@@ -192,7 +195,8 @@ h2{margin:24px 0 10px;font-size:15px;font-weight:800}
 .load.done{opacity:0;pointer-events:none}
 .lbox{text-align:center;width:260px;color:#fff}
 .llogo{width:220px;display:block;margin:0 auto 22px}
-.lbox b{display:block;font-size:24px;margin-bottom:14px}
+.lbox b{display:block;font-size:30px;line-height:1.1}
+.lsub{display:block;font-size:14px;color:#c7d3e8;margin:6px 0 20px!important}
 .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
 .lbox span{display:block;margin-top:10px;font-size:13px;color:#c7d3e8}

@@ -7,7 +7,7 @@
 <title>BABS Estate</title>
 <meta name="claude:search" content="Interactive map of a gated residential estate with a 2D plan and a 3D model. Find any plot, see its size and frontage, get turn-by-turn directions from the main gate, and enquire on WhatsApp. Includes aerial renders and estate features, like a property sales map.">
 <meta name="description" content="BABS Estate, Odogbawojo, Eredo, Epe, Lagos: interactive masterplan with 197 plots, 2D plan and 3D model.">
-<link rel="icon" href="img/mark.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23082a66'/%3E%3Cpath d='M9 18 18 10.5 27 18M11.5 16.5V26h13v-9.5M16 26v-5h4v5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -43,7 +43,7 @@
     <!-- top: brand + search -->
     <div id="top">
       <div id="searchbar">
-        <img src="img/mark.png" alt="" class="sbmark">
+        <svg class="sbmark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#082a66"/><path d="M9 18 18 10.5 27 18M11.5 16.5V26h13v-9.5M16 26v-5h4v5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <input id="find" type="search" placeholder="Find a plot, e.g. P120" autocomplete="off" aria-label="Find a plot">
         <svg class="ic"><use href="#i-search"/></svg>
       </div>
@@ -75,8 +75,8 @@
 
     <div id="load" class="load">
       <div class="lbox">
-        <img src="img/logo_dark.png" alt="Spatial Crest" class="llogo">
         <b>BABS Estate</b>
+        <span class="lsub">BABS Property &amp; Consult Ltd</span>
         <div class="bar"><i id="lbar"></i></div>
         <span id="ltxt">Loading the estate…</span>
       </div>
@@ -132,15 +132,9 @@
           <p><b>Odogbawojo Village, Eredo LCDA, Epe, Lagos State</b><br>Entrance on the road along the north boundary.</p>
           <a id="gmaps" class="pbtn" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Get directions in Google Maps</a>
         </div>
-        <h2>Enquiries</h2>
-        <div class="contact">
-          <img src="img/logo.png" alt="Spatial Crest" class="clogo">
-          <a class="crow" href="https://wa.me/2348104891099" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg><span><b>WhatsApp</b>+234 810 489 1099</span></a>
-          <a class="crow" href="tel:+2348121088635"><svg class="ic"><use href="#i-phone"/></svg><span><b>Call</b>+234 812 108 8635</span></a>
-          <a class="crow" href="mailto:info@spatialcrestco.com"><svg class="ic"><use href="#i-mail"/></svg><span><b>Email</b>info@spatialcrestco.com</span></a>
-          <a class="crow" href="https://www.spatialcrestco.com" target="_blank" rel="noopener"><svg class="ic"><use href="#i-web"/></svg><span><b>Website</b>www.spatialcrestco.com</span></a>
-        </div>
-        <p class="fine">Estate by BABS Property &amp; Consult Ltd. Masterplan, 3D model and map by Spatial Crest Limited.</p>
+        <h2>Developer</h2>
+        <div class="dev"><b>BABS Property &amp; Consult Ltd</b><span>Owner and developer of BABS Estate</span></div>
+        <p class="fine">Masterplan, 3D model and interactive map by Spatial Crest Limited.</p>
       </section>
     </div>
   </aside>

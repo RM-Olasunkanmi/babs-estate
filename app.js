@@ -9,7 +9,6 @@ const desk = () => matchMedia('(min-width:960px)').matches;
 const icon = (id, cls = 'ic') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
 
 const BRAND = {navy: '#082a66', teal: '#00b8a9', orange: '#ff8c00'};
-const WA = '2348104891099';
 const TYPES = [
   {id: 'Residential 300', label: '300 m² plots', sub: 'Residential', short: '300 m²', col: '#f7e7b4'},
   {id: 'Residential 500', label: '500 m² plots', sub: 'Residential', short: '500 m²', col: '#f2c37c'},
@@ -111,7 +110,7 @@ function buildMap() {
     style: {version: 8, glyphs: 'scg://glyphs/{fontstack}/{range}', sources: {}, layers: [{id: 'bg', type: 'background', paint: {'background-color': '#24301f'}}]},
   });
   map.addControl(new maplibregl.ScaleControl({unit: 'metric', maxWidth: 110}), 'bottom-left');
-  map.addControl(new maplibregl.AttributionControl({compact: true, customAttribution: 'Imagery © Esri, Maxar, Earthstar Geographics · Map © Spatial Crest Limited'}), 'bottom-right');
+  map.addControl(new maplibregl.AttributionControl({compact: true, customAttribution: 'Imagery © Esri, Maxar, Earthstar Geographics · Masterplan: Spatial Crest Limited'}), 'bottom-right');
   map.on('load', addLayers);
   map.on('error', e => console.warn('map', e.error?.message || e));
 }
@@ -372,10 +371,8 @@ function showPlot(id, fly = true) {
   $('chead').innerHTML = `<span class="tag"><i style="background:${TCOL[p.type]}"></i>${esc(t?.label || p.type)}<span class="status">${esc(p.status)}</span></span>
     <h3>Plot ${esc(p.plot)}</h3><p>${esc(p.road)} · Block ${esc(p.block)}</p>
     <div class="nums"><div><b>${fmt(p.area_m2)} m²</b><span>area</span></div><div><b>${fmt(p.frontage_m, 1)} m</b><span>frontage</span></div><div><b>${fmt(p.depth_m, 1)} m</b><span>depth</span></div></div>`;
-  const msg = encodeURIComponent(`Hello, I am interested in Plot ${p.plot} (${fmt(p.area_m2)} m²) on ${p.road}, BABS Estate, Epe. Please send me the price and details.`);
   $('cacts').innerHTML = `<button class="pbtn full" data-a="route">${icon('route')}Directions from the main gate</button>
-    <a class="pbtn teal" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${icon('chat')}Enquire</a>
-    <button class="sbtn" data-a="share">${icon('share')}Share</button>`;
+    <button class="sbtn full" data-a="share">${icon('share')}Share this plot</button>`;
   $('cdir').hidden = true;
   $('cbody').innerHTML = kv([['Land use', p.use], ['Size in square feet', `${fmt(p.area_m2 * 10.7639)} sq ft`], ['Size in acres', fmt(p.area_m2 / 4046.856, 3)],
     ['Fronts onto', p.road], ['Block', p.block], ['Distance from the gate', `${fmt(D.routes[id]?.d || 0)} m by road`],
