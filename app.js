@@ -38,11 +38,11 @@ async function grab(url, prog, kind) {
 }
 async function loadAll() {
   let got = 0;
-  const prog = n => { got += n; $('lbar').style.width = Math.min(97, got / 3.0e6 * 100) + '%'; $('ltxt').textContent = `Loading the estate… ${fmt(got / 1e6, 1)} MB`; };
-  const [meta, plots, layers, model, ents, routes, sat] = await Promise.all([
+  const prog = n => { got += n; $('lbar').style.width = Math.min(97, got / 1.6e6 * 100) + '%'; };
+  satURL = BASE + 'img/satellite.jpg';
+  const [meta, plots, layers, model, ents, routes] = await Promise.all([
     grab('data/meta.json', prog), grab('data/plots.geojson', prog), grab('data/layers.geojson', prog),
-    grab('data/model.geojson', prog), grab('data/entities.json', prog), grab('data/routes.json', prog), grab('img/satellite.jpg', prog, 'blob')]);
-  satURL = URL.createObjectURL(sat);
+    grab('data/model.geojson', prog), grab('data/entities.json', prog), grab('data/routes.json', prog)]);
   D = {meta, plots, layers, model, ents, routes};
   D.plotBy = Object.fromEntries(plots.features.map(f => [f.properties.plot, f]));
   for (const f of model.features) {
@@ -128,7 +128,7 @@ function addLayers() {
     map.addLayer({id: 'sat', type: 'raster', source: 'sat', paint: {'raster-fade-duration': 0}}, 'esri');
     setBase(S.base);
   };
-  img.src = satURL;
+  img.decoding = 'async'; img.src = satURL;
 
   map.addSource('model', {type: 'geojson', data: D.model});
   map.addSource('plots', {type: 'geojson', data: D.plots, promoteId: 'plot'});
@@ -223,8 +223,8 @@ function addLayers() {
   map.on('mouseleave', 'plots-fill', () => { if (hoverId) map.setFeatureState({source: 'plots', id: hoverId}, {hover: false}); hoverId = null; });
   map.on('click', onClick);
   map.on('dblclick', e => { if (measuring) { e.preventDefault(); finishMeasure(); } });
-  map.once('idle', () => { $('load').classList.add('done'); document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'); route(); });
   applyMode(false);
+  map.once('render', () => requestAnimationFrame(() => { $('load').classList.add('done'); document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'); route(); }));
 }
 
 /* ------------------------------------------------------------------ basemap / mode / filters */
@@ -614,6 +614,6 @@ async function start() {
   window.claude?.hot?.snapshot?.(() => ({mode: S.mode, sel: S.sel, tab: S.tab}));
 }
 window.estate = {get map() { return map; }, get data() { return D; }, showPlot, showRoute, setTab};
-const boot = d => { if (d?.mode) S.mode = d.mode; start().then(() => { if (d?.tab) setTab(d.tab, false); if (d?.sel && map) map.once('idle', () => showPlot(d.sel)); }); };
+const boot = d => { if (d?.mode) S.mode = d.mode; start().then(() => { if (d?.tab) setTab(d.tab, false); if (d?.sel && map) map.loaded() ? showPlot(d.sel) : map.once('load', () => setTimeout(() => showPlot(d.sel), 50)); }); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
 }

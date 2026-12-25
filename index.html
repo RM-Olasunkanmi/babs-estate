@@ -5,13 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#082a66">
 <title>BABS Estate</title>
-<meta name="claude:search" content="Interactive map of a gated residential estate with a 2D plan and a 3D model. Find any plot, see its size and frontage, get turn-by-turn directions from the main gate, and enquire on WhatsApp. Includes aerial renders and estate features, like a property sales map.">
+<meta name="claude:search" content="Interactive map of a gated residential estate with a 2D plan and a 3D model. Find any plot, see its size and frontage, get turn-by-turn directions from the main gate. Includes aerial renders and estate features, like a property sales map.">
 <meta name="description" content="BABS Estate, Odogbawojo, Eredo, Epe, Lagos: interactive masterplan with 197 plots, 2D plan and 3D model.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23082a66'/%3E%3Cpath d='M9 18 18 10.5 27 18M11.5 16.5V26h13v-9.5M16 26v-5h4v5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<link rel="preload" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" as="script" crossorigin>
+<link rel="preload" href="data/meta.json" as="fetch" crossorigin>
+<link rel="preload" href="data/plots.geojson" as="fetch" crossorigin>
+<link rel="preload" href="data/layers.geojson" as="fetch" crossorigin>
+<link rel="preload" href="data/model.geojson" as="fetch" crossorigin>
+<link rel="preload" href="data/entities.json" as="fetch" crossorigin>
+<link rel="preload" href="data/routes.json" as="fetch" crossorigin>
+<link rel="preload" href="glyphs/sc-0-255.json" as="fetch" crossorigin>
+<link rel="preload" href="img/satellite.jpg" as="image">
 <link href="style.css" rel="stylesheet">
 </head>
 <body>
@@ -155,7 +164,7 @@
 </div>
 <div id="toast" class="toast" hidden></div>
 
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin></script>
 <script src="app.js"></script>
 </body>
 </html>
