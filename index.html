@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BABS Estate masterplan</title>
+<meta name="claude:search" content="Interactive web map of a gated residential estate masterplan with a 2D plan and a 3D model. Click any plot, road, street light or building to read its attributes, search and filter plots by size, switch between satellite, plan and dark basemaps, and browse aerial renders. Works like a GIS viewer or a property sales map.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M20 3 36 12v16L20 37 4 28V12Z%27 fill=%27%2314233c%27/%3E%3Cpath d=%27M13 25V17l7-4 7 4v8%27 fill=%27none%27 stroke=%27%23c8a24a%27 stroke-width=%273%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+  <aside id="panel" aria-label="Estate panel">
+    <button id="grab" aria-label="Expand or collapse the panel"><span></span></button>
+    <header id="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M20 3 36 12v16L20 37 4 28V12Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M13 25V17l7-4 7 4v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h1>BABS Estate</h1>
+        <p id="loc">Odogbawojo, Eredo LCDA, Epe, Lagos State</p>
+      </div>
+    </header>
+
+    <section id="figs" aria-label="Key figures">
+      <div><b id="f-plots">197</b><span>plots</span></div>
+      <div><b id="f-area">22.006</b><span>acres</span></div>
+      <div><b id="f-sale">81%</b><span>saleable land</span></div>
+      <div><b id="f-tj">0</b><span>four-way junctions</span></div>
+    </section>
+
+    <nav id="tabs" role="tablist">
+      <button role="tab" data-tab="explore" aria-selected="true">Explore</button>
+      <button role="tab" data-tab="plots">Plots</button>
+      <button role="tab" data-tab="gallery">Gallery</button>
+      <button role="tab" data-tab="about">About</button>
+    </nav>
+
+    <div id="tab-explore" class="tab" role="tabpanel">
+      <h2>Plot types</h2>
+      <div id="legend" class="legend"></div>
+      <h2>Layers</h2>
+      <div id="layers" class="toggles"></div>
+      <h2>Go to</h2>
+      <div id="presets" class="chips"></div>
+    </div>
+
+    <div id="tab-plots" class="tab" role="tabpanel" hidden>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="q" type="search" placeholder="Search plot number or road, e.g. P120" autocomplete="off"></label>
+      <div id="pfilter" class="chips"></div>
+      <div id="mix" class="mix"></div>
+      <div class="listhead"><span id="pcount"></span><button id="copycsv" class="ghost">Copy schedule (CSV)</button></div>
+      <ul id="plist" class="plist"></ul>
+    </div>
+
+    <div id="tab-gallery" class="tab" role="tabpanel" hidden>
+      <p class="muted">3D views exported from the Revit site model. Tap a picture to open it full size.</p>
+      <div id="gal" class="gal"></div>
+    </div>
+
+    <div id="tab-about" class="tab" role="tabpanel" hidden>
+      <dl id="about" class="kv"></dl>
+      <div class="note" id="posnote"></div>
+      <p class="muted small">Masterplan designed in Civil 3D (native parcels, corridors and labels) and modelled in Revit. Plot geometry, areas and attributes on this map come from the same CAD data.</p>
+    </div>
+
+    <footer id="by">Spatial Crest Limited · Estate planning and civil design</footer>
+  </aside>
+
+  <main id="mapwrap">
+    <div id="map" role="region" aria-label="Estate map"></div>
+
+    <div id="topbar">
+      <div class="seg" role="group" aria-label="View mode">
+        <button id="v2d" aria-pressed="true">2D plan</button>
+        <button id="v3d" aria-pressed="false">3D model</button>
+      </div>
+      <div class="bm">
+        <button id="bmbtn" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
+          <span id="bmname">Satellite</span>
+        </button>
+        <div id="bmmenu" class="menu" hidden></div>
+      </div>
+      <button id="measure" class="iconbtn" aria-pressed="false" title="Measure distance and area">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21Z"/><path d="m7 13 2 2m1-5 2 2m1-5 2 2"/></svg>
+        <span>Measure</span>
+      </button>
+    </div>
+
+    <div id="mbox" class="card mbox" hidden>
+      <div><b id="mdist">0 m</b><span id="marea"></span></div>
+      <p class="muted small">Tap points on the map. Double-tap the last point to finish.</p>
+      <button id="mclear" class="ghost">Clear</button>
+    </div>
+
+    <article id="info" class="card info" hidden aria-live="polite">
+      <button id="iclose" class="x" aria-label="Close">×</button>
+      <div id="ihead"></div>
+      <dl id="ibody" class="kv"></dl>
+      <div id="iacts" class="acts"></div>
+    </article>
+
+    <div id="hint" class="hint">Tap a plot, road, light or building for its details</div>
+
+    <div id="load" class="load">
+      <div class="lbox">
+        <div class="mark big" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 36 12v16L20 37 4 28V12Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M13 25V17l7-4 7 4v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
+        <b>BABS Estate</b>
+        <div class="bar"><i id="lbar"></i></div>
+        <span id="ltxt">Loading map…</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="Picture viewer">
+  <div class="lbtop"><span id="lbt"></span>
+    <div><button id="lbzoom" class="ghost light">Actual size</button><button id="lbprev" class="ghost light" aria-label="Previous">‹</button><button id="lbnext" class="ghost light" aria-label="Next">›</button><button id="lbx" class="ghost light" aria-label="Close">×</button></div>
+  </div>
+  <div id="lbs" class="lbs"><img id="lbi" alt=""></div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
