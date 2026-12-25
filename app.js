@@ -75,7 +75,7 @@ function toast(t) { const e = $('toast'); e.textContent = t; e.hidden = false; c
 function pad() {
   if (desk()) return {top: 90, bottom: 40, left: 60, right: $('card').hidden ? 80 : 500};
   const under = !$('card').hidden ? $('card').offsetHeight : $('sheet').offsetHeight;
-  return {top: 80, bottom: Math.min(innerHeight * 0.62, under) + 40, left: 30, right: 70};
+  return {top: 90, bottom: Math.min(innerHeight * 0.62, under) + 70, left: 30, right: 70};
 }
 
 /* ------------------------------------------------------------------ basemaps */
